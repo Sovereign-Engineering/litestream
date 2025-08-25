@@ -772,9 +772,9 @@ func (db *DB) Sync(ctx context.Context) (err error) {
 	var checkpoint bool
 	checkpointMode := CheckpointModePassive
 	if db.TruncatePageN > 0 && origWALSize >= calcWALSize(db.pageSize, db.TruncatePageN) {
-		checkpoint, checkpointMode = true, CheckpointModeTruncate
+		checkpoint = true
 	} else if db.MaxCheckpointPageN > 0 && newWALSize >= calcWALSize(db.pageSize, db.MaxCheckpointPageN) {
-		checkpoint, checkpointMode = true, CheckpointModeRestart
+		checkpoint = true
 	} else if newWALSize >= calcWALSize(db.pageSize, db.MinCheckpointPageN) {
 		checkpoint = true
 	} else if db.CheckpointInterval > 0 && !info.dbModTime.IsZero() && time.Since(info.dbModTime) > db.CheckpointInterval && newWALSize > calcWALSize(db.pageSize, 1) {
